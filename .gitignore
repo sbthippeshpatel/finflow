@@ -22,3 +22,6 @@ application-secret.properties
 **/target/
 **/node_modules/
 **/dist/
+# Local database and credential files
+*.pem
+*.key

@@ -122,3 +122,287 @@ input::placeholder,textarea::placeholder{color:#737b90!important;opacity:1}
     color: #c0c8da;
     opacity: 1;
 }
+/* FinFlow visual polish: stronger hierarchy and accessible contrast */
+.app-shell {
+  --ff-text: #20263a;
+  --ff-secondary: #46506a;
+  --ff-muted: #65708a;
+  --ff-border: #e2e6f0;
+}
+.app-shell.dark-theme {
+  --ff-text: #f3f5fc;
+  --ff-secondary: #d5dced;
+  --ff-muted: #b7c2d8;
+  --ff-border: #3a435b;
+}
+.app-shell .page-heading p,
+.app-shell .panel-heading p,
+.app-shell .stat-top,
+.app-shell .stat-foot,
+.app-shell .chart-legend,
+.app-shell .insight-row,
+.app-shell .date-cell,
+.app-shell .transaction-name span,
+.app-shell .footer,
+.app-shell .secure-label,
+.app-shell .breadcrumbs,
+.app-shell .eyebrow {
+  color: var(--ff-secondary);
+}
+.app-shell .page-heading p,
+.app-shell .panel-heading p { font-size: 14px; line-height: 1.5; }
+.app-shell .page-heading h1 { font-size: clamp(29px, 2.5vw, 36px); }
+.app-shell .stat-top { font-size: 14px; font-weight: 700; }
+.app-shell .stat-foot { font-size: 12px; line-height: 1.45; }
+.app-shell .stat-value { font-size: clamp(23px, 2.2vw, 30px); }
+.app-shell .panel-heading h3 { font-size: 17px; }
+.app-shell .panel-heading p { font-size: 13px; }
+.app-shell .chart-legend,
+.app-shell .insight-row { font-size: 13px; }
+.app-shell .insight-row b { font-size: 14px; }
+.app-shell th { font-size: 11px; letter-spacing: .8px; color: var(--ff-muted); }
+.app-shell td { font-size: 13px; color: var(--ff-secondary); }
+.app-shell .transaction-name b { font-size: 15px; color: var(--ff-text); font-weight: 800; }
+.app-shell .transaction-name span { font-size: 12px; line-height: 1.45; color: var(--ff-muted); }
+.app-shell .category-tag,
+.app-shell .type-pill { font-size: 12px; font-weight: 700; padding: 6px 10px; }
+.app-shell .category-tag { color: #39435d; background: #edf1f8; }
+.app-shell .type-income { color: #08784f; background: #d9f5e8; }
+.app-shell .type-expense { color: #a94d0b; background: #ffead8; }
+.app-shell .date-cell { font-size: 13px; font-weight: 600; }
+.app-shell .amount-cell { font-size: 14px; }
+.app-shell .search-box input,
+.app-shell .table-tools select { font-size: 12px; }
+.app-shell .text-button { font-size: 12px; }
+.app-shell .period-chip { font-size: 10px; }
+.app-shell .ring-inner span { font-size: 10px; }
+.app-shell .ring-inner b { font-size: 23px; }
+.app-shell .ring-inner small { font-size: 12px; }
+.app-shell .insight-tip { font-size: 12px; }
+.app-shell .footer { font-size: 11px; }
+
+/* Dark mode: retain the same semantic badge colours with accessible text */
+.app-shell.dark-theme .category-tag { color: #e0e7f5; background: #39445d; }
+.app-shell.dark-theme .type-income { color: #9cf0c8; background: #174b3b; }
+.app-shell.dark-theme .type-expense { color: #ffd0a8; background: #59351f; }
+.app-shell.dark-theme th { color: #c2cbe0; }
+.app-shell.dark-theme td,
+.app-shell.dark-theme .date-cell { color: #d5dced; }
+.app-shell.dark-theme .transaction-name b { color: #f3f5fc; }
+.app-shell.dark-theme .transaction-name span { color: #c0cbe0; }
+.app-shell.dark-theme .stat-top,
+.app-shell.dark-theme .stat-foot,
+.app-shell.dark-theme .page-heading p,
+.app-shell.dark-theme .panel-heading p,
+.app-shell.dark-theme .chart-legend,
+.app-shell.dark-theme .insight-row,
+.app-shell.dark-theme .footer,
+.app-shell.dark-theme .eyebrow { color: #c3cce0; }
+.app-shell.dark-theme th,
+.app-shell.dark-theme td { border-color: #3a435b; }
+.app-shell.dark-theme thead { background: #2a3146; }
+
+@media (max-width: 520px) {
+  .app-shell .stat-top { font-size: 12px; }
+  .app-shell .stat-foot { font-size: 11px; }
+  .app-shell .transaction-name b { font-size: 14px; }
+  .app-shell .transaction-name span { font-size: 11px; }
+  .app-shell th { font-size: 10px; }
+  .app-shell td { font-size: 12px; }
+}
+
+/* Fix transaction-row hover contrast in dark mode */
+.app-shell.dark-theme tbody tr:hover {
+  background: #303951 !important;
+}
+.app-shell.dark-theme tbody tr:hover td {
+  color: #e8edf8 !important;
+}
+.app-shell.dark-theme tbody tr:hover .transaction-name b {
+  color: #ffffff !important;
+}
+.app-shell.dark-theme tbody tr:hover .transaction-name span {
+  color: #d1d9e9 !important;
+}
+.app-shell.dark-theme tbody tr:hover .date-cell,
+.app-shell.dark-theme tbody tr:hover .amount-cell {
+  color: #edf1fa !important;
+}
+.app-shell.dark-theme tbody tr:hover .category-tag {
+  color: #f0f4ff !important;
+  background: #465371 !important;
+}
+.app-shell.dark-theme tbody tr:hover .type-income {
+  color: #a9f5d2 !important;
+  background: #18563f !important;
+}
+.app-shell.dark-theme tbody tr:hover .type-expense {
+  color: #ffdbbd !important;
+  background: #684027 !important;
+}
+
+/* =====================================================
+   FINFLOW FINAL READABILITY + ROW HOVER POLISH
+   Keep this block at the very end of styles.css.
+   ===================================================== */
+
+/* Make secondary copy comfortably readable across the app. */
+.app-shell .eyebrow,
+.app-shell .workspace-label,
+.app-shell .secure-label,
+.app-shell .breadcrumbs,
+.app-shell .page-heading p,
+.app-shell .panel-heading p,
+.app-shell .stat-top,
+.app-shell .stat-foot,
+.app-shell .chart-legend,
+.app-shell .insight-row,
+.app-shell .insight-tip,
+.app-shell .footer,
+.app-shell .search-box input,
+.app-shell .table-tools select,
+.app-shell .text-button,
+.app-shell .period-chip {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.app-shell .eyebrow,
+.app-shell .workspace-label,
+.app-shell .secure-label,
+.app-shell .breadcrumbs,
+.app-shell .page-heading p,
+.app-shell .panel-heading p,
+.app-shell .stat-top,
+.app-shell .stat-foot,
+.app-shell .chart-legend,
+.app-shell .insight-row,
+.app-shell .insight-tip,
+.app-shell .footer {
+  color: #4b5369;
+}
+
+.app-shell .page-heading h1 { font-size: clamp(32px, 2.8vw, 39px); }
+.app-shell .panel-heading h3 { font-size: 19px; }
+.app-shell .stat-top { font-size: 15px; font-weight: 700; }
+.app-shell .stat-foot { font-size: 13px; }
+.app-shell .stat-value { font-size: clamp(25px, 2.35vw, 32px); }
+.app-shell .chart-legend,
+.app-shell .insight-row { font-size: 14px; }
+.app-shell .insight-row b { font-size: 15px; }
+.app-shell .insight-tip { font-size: 13px; }
+.app-shell .ring-inner span { font-size: 11px; }
+.app-shell .ring-inner b { font-size: 25px; }
+.app-shell .ring-inner small { font-size: 13px; }
+.app-shell th { font-size: 12px; letter-spacing: .9px; }
+.app-shell td { font-size: 14px; }
+.app-shell .transaction-name b { font-size: 16px; }
+.app-shell .transaction-name span { font-size: 13px; line-height: 1.5; }
+.app-shell .category-tag,
+.app-shell .type-pill { font-size: 13px; padding: 7px 11px; font-weight: 700; }
+.app-shell .date-cell,
+.app-shell .amount-cell { font-size: 14px; font-weight: 600; }
+.app-shell .search-box input,
+.app-shell .table-tools select,
+.app-shell .text-button { font-size: 13px; }
+.app-shell .period-chip { font-size: 11px; }
+
+/* Light theme: crisp text and a subtle lavender row hover. */
+.app-shell:not(.dark-theme) {
+  --ff-row-hover: #edf1fb;
+  --ff-row-text: #252c40;
+}
+.app-shell:not(.dark-theme) tbody tr:hover,
+.app-shell:not(.dark-theme) .transactions-table tbody tr:hover {
+  background: var(--ff-row-hover) !important;
+}
+.app-shell:not(.dark-theme) tbody tr:hover td {
+  color: var(--ff-row-text) !important;
+}
+.app-shell:not(.dark-theme) tbody tr:hover .transaction-name b,
+.app-shell:not(.dark-theme) tbody tr:hover .date-cell,
+.app-shell:not(.dark-theme) tbody tr:hover .amount-cell {
+  color: #20263a !important;
+}
+.app-shell:not(.dark-theme) tbody tr:hover .transaction-name span {
+  color: #535d75 !important;
+}
+
+/* Dark theme: hover stays dark; all text remains bright and legible. */
+.app-shell.dark-theme,
+.dark-theme .app-shell {
+  --ff-row-hover: #303a52;
+  --ff-row-text: #edf2fc;
+}
+.app-shell.dark-theme tbody tr:hover,
+.dark-theme .app-shell tbody tr:hover,
+.dark-theme tbody tr:hover,
+.app-shell.dark-theme .transactions-table tbody tr:hover {
+  background: var(--ff-row-hover) !important;
+}
+.app-shell.dark-theme tbody tr:hover td,
+.dark-theme .app-shell tbody tr:hover td,
+.dark-theme tbody tr:hover td {
+  color: var(--ff-row-text) !important;
+}
+.app-shell.dark-theme tbody tr:hover .transaction-name b,
+.dark-theme .app-shell tbody tr:hover .transaction-name b,
+.dark-theme tbody tr:hover .transaction-name b,
+.app-shell.dark-theme tbody tr:hover .date-cell,
+.dark-theme tbody tr:hover .date-cell,
+.app-shell.dark-theme tbody tr:hover .amount-cell,
+.dark-theme tbody tr:hover .amount-cell {
+  color: #ffffff !important;
+}
+.app-shell.dark-theme tbody tr:hover .transaction-name span,
+.dark-theme tbody tr:hover .transaction-name span {
+  color: #dce5f5 !important;
+}
+.app-shell.dark-theme tbody tr:hover .category-tag,
+.dark-theme tbody tr:hover .category-tag {
+  color: #f2f5ff !important;
+  background: #465573 !important;
+}
+.app-shell.dark-theme tbody tr:hover .type-income,
+.dark-theme tbody tr:hover .type-income {
+  color: #b5f5d6 !important;
+  background: #18563f !important;
+}
+.app-shell.dark-theme tbody tr:hover .type-expense,
+.dark-theme tbody tr:hover .type-expense {
+  color: #ffdfc5 !important;
+  background: #684027 !important;
+}
+
+/* Keep the financial insight totals visible in dark mode too. */
+.app-shell.dark-theme .insight-row b,
+.dark-theme .app-shell .insight-row b,
+.dark-theme .insight-row b { color: #e8edf8 !important; }
+.app-shell.dark-theme .ring-inner span,
+.app-shell.dark-theme .ring-inner small,
+.dark-theme .ring-inner span,
+.dark-theme .ring-inner small { color: #c5cee0 !important; }
+
+@media (max-width: 520px) {
+  .app-shell .stat-top { font-size: 13px; }
+  .app-shell .stat-foot { font-size: 12px; }
+  .app-shell .transaction-name b { font-size: 15px; }
+  .app-shell .transaction-name span { font-size: 12px; }
+  .app-shell th { font-size: 11px; }
+  .app-shell td { font-size: 13px; }
+}
+
+/* Final typography balance: prominent, but less oversized */
+.app-shell .page-heading h1 {
+  font-size: clamp(27px, 2.1vw, 31px) !important;
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+}
+.app-shell .stat-value {
+  font-size: clamp(22px, 1.8vw, 26px) !important;
+  letter-spacing: -0.6px;
+}
+@media (max-width: 520px) {
+  .app-shell .page-heading h1 { font-size: 25px !important; }
+  .app-shell .stat-value { font-size: 22px !important; }
+}

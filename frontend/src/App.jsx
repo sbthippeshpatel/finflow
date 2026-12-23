@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Activity, ArrowDownLeft, ArrowUpRight, Bot, ChartNoAxesCombined, ChevronDown, CircleHelp, CreditCard, LayoutDashboard, LoaderCircle, Plus, Search, Send, Settings2, ShieldCheck, Sparkles, Trash2, Wallet, X, UserRound, Palette, IndianRupee, LogOut } from 'lucide-react';
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
-const API = (import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\/$/, '');
+const API = (import.meta.env.VITE_API_URL || 'http://localhost:8081').replace(/\/$/, '');
 const money = (n) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Number(n || 0));
 const dateText = (d) => d ? new Date(`${d}T00:00:00`).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
 const today = new Date().toISOString().slice(0, 10);
