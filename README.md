@@ -1,40 +1,82 @@
 # FinFlow — Personal Finance Dashboard
 
-A full-stack personal finance tracker built with React, Spring Boot, PostgreSQL, and a rule-based budgeting assistant.
+FinFlow is a full-stack personal finance tracker built with React, Spring Boot, and PostgreSQL.
 
 ## Features
+
 - Financial dashboard with monthly income, expenses, balance, and transaction count
 - Create, search, filter, and delete income/expense transactions
 - Seven-day cash-flow chart
-- FinFlow Assistant with basic spending and saving responses
-- REST API, validation, PostgreSQL persistence, Actuator health endpoint
-- Docker Compose local environment
+- FinFlow Assistant with rule-based spending and saving responses
+- REST API, request validation, PostgreSQL persistence, and an Actuator health endpoint
+- Docker Compose setup for local development
 
-## Stack
-- Frontend: React, Vite, Recharts, Lucide
-- Backend: Java 21, Spring Boot, Spring Web, Spring Data JPA, Bean Validation
-- Database: PostgreSQL
+## Technology stack
 
-## Fastest local run (Docker)
-Install Docker Desktop, open a terminal in the project root, then run:
+- **Frontend:** React 18, Vite, Recharts, Lucide React
+- **Backend:** Java 21, Spring Boot 3.5.5, Spring Web, Spring Data JPA, Bean Validation
+- **Database:** PostgreSQL
+- **Deployment:** Render (Docker Web Service + Static Site + managed PostgreSQL)
+
+## Run locally with Docker Compose
+
+Requirements: Docker Desktop with Docker Compose.
+
+From the repository root:
 
 ```bash
 docker compose up --build
 ```
 
-Open frontend: http://localhost:3000
-API health: http://localhost:8080/actuator/health
+Open:
 
-## Run without Docker
-1. Create a PostgreSQL database named `finflow`.
-2. In `backend/src/main/resources/application.properties`, set the correct PostgreSQL username and password, or set `DB_USERNAME`, `DB_PASSWORD`, and `SPRING_DATASOURCE_URL` environment variables.
-3. Start the backend from the `backend` folder:
+- Frontend: http://localhost:3000
+- Backend health: http://localhost:8081/actuator/health
+
+The Compose setup starts PostgreSQL, the Spring Boot API, and the Nginx-served React build. PostgreSQL data is stored in the named `finflow_data` volume.
+
+To stop the services:
 
 ```bash
+docker compose down
+```
+
+To stop the services and delete the local database volume as well:
+
+```bash
+docker compose down -v
+```
+
+The second command permanently removes the local Compose database data.
+
+## Run locally without Docker
+
+### 1. Start PostgreSQL
+
+Create a PostgreSQL database named `finflow`. The default local configuration expects:
+
+- Host: `localhost`
+- Port: `5432`
+- Database: `finflow`
+- Username: `postgres`
+- Password: `root`
+
+These defaults can be overridden using `SPRING_DATASOURCE_URL`, `DB_USERNAME`, and `DB_PASSWORD`.
+
+### 2. Start the backend
+
+From the repository root:
+
+```bash
+cd backend
 mvn spring-boot:run
 ```
 
-4. In another terminal, run the frontend:
+The backend uses port `8081` by default when no `PORT` environment variable is set.
+
+### 3. Start the frontend
+
+In a second terminal:
 
 ```bash
 cd frontend
@@ -42,17 +84,20 @@ npm install
 npm run dev
 ```
 
-Open the Vite URL printed in the terminal (normally http://localhost:5173). The default API URL is http://localhost:8080. For a different backend URL, create `frontend/.env` from `.env.example` and set `VITE_API_URL` before building/running Vite.
+Open the Vite URL printed in the terminal (normally http://localhost:5173).
+
+The frontend defaults to `http://localhost:8081` for the API. To use another backend URL, create `frontend/.env` from `frontend/.env.example` and set `VITE_API_URL`. Vite reads this variable when the frontend starts or builds.
 
 ## API endpoints
-- `GET /api/transactions` — list transactions; optional `search` and `type` query parameters
-- `POST /api/transactions` — create transaction
-- `DELETE /api/transactions/{id}` — delete transaction
-- `GET /api/dashboard/summary` — monthly totals and recent transactions
-- `POST /api/assistant/chat` — basic budgeting assistant
-- `GET /actuator/health` — health status
 
-Example transaction JSON:
+- `GET /api/transactions` — list transactions; supports optional `search` and `type` query parameters
+- `POST /api/transactions` — create a transaction
+- `DELETE /api/transactions/{id}` — delete a transaction
+- `GET /api/dashboard/summary` — monthly totals and recent transactions
+- `POST /api/assistant/chat` — rule-based budgeting assistant
+- `GET /actuator/health` — application health
+
+Example transaction payload:
 
 ```json
 {
@@ -65,20 +110,28 @@ Example transaction JSON:
 }
 ```
 
-## GitHub
-Create an empty GitHub repository, then from this folder:
+## Render deployment
 
-```bash
-git init
-git add .
-git commit -m "Build FinFlow full-stack finance dashboard"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/finflow.git
-git push -u origin main
-```
+The current deployment uses two separate Render services:
 
-## Deployment outline
-Deploy PostgreSQL first. Deploy `backend` as a Docker service using `backend/Dockerfile`, set `SPRING_DATASOURCE_URL` to the provider's JDBC PostgreSQL URL (`jdbc:postgresql://HOST:PORT/DATABASE`), `DB_USERNAME`, `DB_PASSWORD`, and `PORT=8080`. Deploy `frontend` as a static site by running `npm install && npm run build` from `frontend`, publish `frontend/dist`, and set build variable `VITE_API_URL` to the deployed backend URL. Rebuild the frontend after changing `VITE_API_URL`.
+- **Backend Web Service:** `finflow-api-fresh`
+- **Frontend Static Site:** `finflow-frontend-fresh`
 
-## Security note
-This is a portfolio MVP. Before using real financial data, add authentication/authorization, per-user data isolation, rate limiting, and production secrets management. Never commit production credentials.
+The backend connects to a Render-managed PostgreSQL database using environment variables. The frontend is built as a static Vite site and uses `VITE_API_URL` to call the backend.
+
+Current service URLs:
+
+- Frontend: https://finflow-frontend-fresh.onrender.com
+- Backend: https://finflow-api-fresh.onrender.com
+- Backend health: https://finflow-api-fresh.onrender.com/actuator/health
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the Render configuration and deployment checklist.
+
+## Security and project limitations
+
+This is a portfolio MVP, not a production-ready personal banking system. It currently has no user authentication or per-user data isolation. Do not store real or sensitive financial information in a publicly accessible deployment.
+
+- Never commit production database credentials or API secrets.
+- Keep production credentials in Render environment settings.
+- Before handling real financial data, implement authentication, authorization, per-user data isolation, stronger operational security, and appropriate backups.
+- The FinFlow Assistant is rule-based; it is not connected to a hosted LLM.
